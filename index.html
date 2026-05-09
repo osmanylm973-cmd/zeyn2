@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeynep - Kalp Yağmuru</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,900&family=Poppins:wght@300;400;500&family=Dancing+Script:wght@700&display=swap');
+
+        /* Arka Plan Hareket Animasyonu */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* Canlı ve hareketli arka plan */
+            background: linear-gradient(-45deg, #ffffff, #ffeef2, #ffcad4, #ffb3c6);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden; /* Sadece yatay taşmayı gizle, dikey kaydırmaya izin ver */
+        }
+
+        /* Başlık Alanı ve Giriş Animasyonu */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-container {
+            text-align: center;
+            margin-top: 6vh;
+            z-index: 10;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            /* Telefonlarda küçülüp, bilgisayarda büyümesi için clamp kullanıyoruz */
+            font-size: clamp(4rem, 12vw, 6rem); 
+            margin: 0;
+            background: linear-gradient(45deg, #d90429, #ff4d6d, #800f2f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 4px 6px rgba(217, 4, 41, 0.2));
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            color: #c9184a;
+            margin-top: 5px;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        /* Polaroid Galeri */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap; /* Ekrana sığmazsa alt satıra geç */
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        /* Sürekli Süzülme Animasyonu */
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(var(--rot)); }
+            50% { transform: translateY(-10px) rotate(var(--rot)); }
+            100% { transform: translateY(0px) rotate(var(--rot)); }
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 15px 15px 35px 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            animation: fadeInUp 1s ease-out backwards, floating 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        /* Fotoğrafların sırayla ekrana gelmesi için gecikmeler */
+        .p1 { animation-delay: 0.2s, 1s; --rot: -4deg; }
+        .p2 { animation-delay: 0.4s, 1.5s; --rot: 3deg; }
+        .p3 { animation-delay: 0.6s, 0.5s; --rot: -2deg; }
+
+        .polaroid:hover {
+            transform: scale(1.08) translateY(-10px) rotate(0deg) !important;
+            box-shadow: 0 25px 45px rgba(217, 4, 41, 0.3);
+            z-index: 20;
+        }
+
+        .polaroid img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 3px;
+            filter: contrast(1.05) saturate(1.1); /* Fotoğrafları biraz daha canlı yapar */
+        }
+
+        .polaroid span {
+            display: block;
+            margin-top: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        /* --- KALP YAĞMURU EFEKTİ --- */
+        .heart-rain {
+            position: fixed;
+            top: -5vh;
+            user-select: none;
+            z-index: 1;
+            pointer-events: none;
+            animation: rain linear forwards;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Yağmurun rüzgarlı gibi düşmesi için */
+        @keyframes rain {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% { 
+                opacity: 1; 
+                transform: translateY(10vh) translateX(10px) rotate(45deg) scale(1);
+            }
+            90% { 
+                opacity: 1; 
+            }
+            100% {
+                transform: translateY(110vh) translateX(-20px) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px 0;
+            z-index: 10;
+            font-weight: 500;
+            color: #c9184a;
+            font-size: 1.1rem;
+            animation: fadeInUp 1.5s ease-out backwards;
+            text-align: center;
+        }
+
+        /* MOBİL EKRANLAR İÇİN DÜZENLEME */
+        @media (max-width: 768px) {
+            .gallery {
+                gap: 40px;
+                flex-direction: column; /* Alt alta sırala */
+                align-items: center;
+            }
+            .polaroid {
+                width: 80vw;
+                max-width: 300px;
+            }
+            .polaroid img {
+                width: 100%;
+                height: 320px;
+            }
+            .p1 { --rot: -2deg; }
+            .p2 { --rot: 2deg; }
+            .p3 { --rot: -1deg; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Zeynep</h1>
+        <div class="subtitle">Sana Özel...</div>
+    </div>
+
+    <div class="gallery">
+        <div class="polaroid p1">
+            <img src="./zeyn1.jpeg" alt="Zeynep 1">
+            <span>En Sevdiğim</span> <!-- Alt kısımdaki yazıları buradan değiştirebilirsin -->
+        </div>
+        <div class="polaroid p2">
+            <img src="./zeyn2.jpeg" alt="Zeynep 2">
+            <span>Güzel Gülüşlüm</span>
+        </div>
+        <div class="polaroid p3">
+            <img src="./zeyn3.jpeg" alt="Zeynep 3">
+            <span>İyi ki Varsın</span>
+        </div>
+    </div>
+
+    <footer>Sonsuz Sevgilerimle ❤️</footer>
+
+    <script>
+        const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffb3c6', '#c9184a', '#ffccd5'];
+        const shapes = ['❤', '♥', '💕', '💖', '✨']; // Biraz ışıltı da eklendi
+
+        // Ekran genişliğine göre kalp üretme hızını ayarla (Telefonlarda çok kasmasın diye)
+        const isMobile = window.innerWidth < 768;
+        const spawnRate = isMobile ? 250 : 120; 
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            
+            // Rastgele özellikler
+            heart.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px'; // Biraz daha zarif boyutlar
+            
+            // Yağmur hızı (Daha yavaş ve estetik)
+            const duration = Math.random() * 4 + 4; 
+            heart.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(heart);
+
+            // İşlem bittikten sonra temizle (Performans için önemli)
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Yağmuru başlat
+        setInterval(createHeart, spawnRate);
+    </script>
+</body>
+</html>
